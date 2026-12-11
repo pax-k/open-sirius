@@ -1,0 +1,13 @@
+{
+  "name": "@open-sirius/events",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Signed tracking tokens, dedupe and an in-memory bus test double; target: Kafka wrapper (R0.2) and token with maximum age (R0.6)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@open-sirius/schema": "workspace:*"
+  }
+}

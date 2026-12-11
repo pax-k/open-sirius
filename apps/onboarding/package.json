@@ -1,0 +1,17 @@
+{
+  "name": "@open-sirius/onboarding",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-assisted data onboarding",
+  "scripts": {
+    "dev": "bun --hot src/index.ts",
+    "start": "bun src/index.ts",
+    "build": "bun build --compile --minify src/index.ts --outfile dist/onboarding"
+  },
+  "dependencies": {
+    "@open-sirius/api": "workspace:*",
+    "@open-sirius/config": "workspace:*",
+    "@open-sirius/obs": "workspace:*"
+  }
+}

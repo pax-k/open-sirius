@@ -1,0 +1,10 @@
+{
+  "name": "@open-sirius/schema",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Canonical model and event types, plain TypeScript (mock); target: Zod schemas with JSON Schema export (R0.6)",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@open-sirius/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Outbox and job queue interfaces with in-memory test doubles; target: Drizzle on Bun.sql, outbox poller and job table (R0.3, R0.4)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@open-sirius/schema": "workspace:*"
+  }
+}

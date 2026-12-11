@@ -1,0 +1,16 @@
+{
+  "name": "@open-sirius/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Control-plane Hono routers and typed RPC clients, plus an in-memory campaign store test double (moves to a testing export in R1.1)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "catalog:",
+    "@open-sirius/schema": "workspace:*",
+    "hono": "catalog:",
+    "zod": "catalog:"
+  }
+}

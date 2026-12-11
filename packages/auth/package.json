@@ -1,0 +1,10 @@
+{
+  "name": "@open-sirius/auth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Control-plane auth: mock dev token today; Better Auth sessions in R0.8 (ADR 0011)",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

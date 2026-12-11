@@ -1,0 +1,17 @@
+{
+  "name": "@open-sirius/ad-server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hot path: VAST decisions",
+  "scripts": {
+    "dev": "bun --hot src/index.ts",
+    "start": "bun src/index.ts",
+    "build": "bun build --compile --minify src/index.ts --outfile dist/ad-server"
+  },
+  "dependencies": {
+    "@open-sirius/config": "workspace:*",
+    "@open-sirius/obs": "workspace:*",
+    "@open-sirius/vast": "workspace:*"
+  }
+}

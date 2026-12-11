@@ -1,0 +1,3 @@
+# Tailwind for the console's HTML import (shadcn/ui in packages/ui).
+[serve.static]
+plugins = ["bun-plugin-tailwind"]

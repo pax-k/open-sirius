@@ -1,0 +1,10 @@
+{
+  "name": "@open-sirius/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Typed env config and the service port map (PORTS)",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

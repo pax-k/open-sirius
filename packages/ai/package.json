@@ -1,0 +1,13 @@
+{
+  "name": "@open-sirius/ai",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LLM client interface with a heuristic mock proposer, validators and evals; target: LiteLLM/Ollama client, prompt registry and cost tracking (R5.2, R5.3)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@open-sirius/schema": "workspace:*"
+  }
+}

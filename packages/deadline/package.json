@@ -1,0 +1,10 @@
+{
+  "name": "@open-sirius/deadline",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deadline propagation (x-deadline-ms), timeouts and per-dependency circuit breaker",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

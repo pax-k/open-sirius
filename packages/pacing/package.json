@@ -1,0 +1,10 @@
+{
+  "name": "@open-sirius/pacing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure lease math, throttle controller and frequency-cap keys; Valkey Lua lease script in R2.4",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

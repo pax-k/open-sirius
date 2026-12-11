@@ -1,0 +1,13 @@
+{
+  "name": "@open-sirius/obs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Service bootstrap, health routes, timers and JSON logs; target: OpenTelemetry traces and metrics (R0.7)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "hono": "catalog:"
+  }
+}

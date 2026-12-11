@@ -1,0 +1,16 @@
+{
+  "name": "@open-sirius/pacing-controller",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Throttle per line item",
+  "scripts": {
+    "dev": "bun --hot src/index.ts",
+    "start": "bun src/index.ts",
+    "build": "bun build --compile --minify src/index.ts --outfile dist/pacing-controller"
+  },
+  "dependencies": {
+    "@open-sirius/config": "workspace:*",
+    "@open-sirius/obs": "workspace:*"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@open-sirius/console",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Operator UI",
+  "scripts": {
+    "dev": "bun --hot src/index.ts",
+    "start": "bun src/index.ts",
+    "build": "bun build.ts"
+  },
+  "dependencies": {
+    "@open-sirius/api": "workspace:*",
+    "@open-sirius/config": "workspace:*",
+    "@open-sirius/obs": "workspace:*",
+    "@open-sirius/ui": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "@tanstack/react-router": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwindcss": "catalog:"
+  },
+  "devDependencies": {
+    "bun-plugin-tailwind": "catalog:"
+  }
+}

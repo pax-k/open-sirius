@@ -1,0 +1,13 @@
+{
+  "name": "@open-sirius/decisioning",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure ad decision logic and snapshot index format; first creative only until R1.5 adds rotation",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@open-sirius/schema": "workspace:*"
+  }
+}

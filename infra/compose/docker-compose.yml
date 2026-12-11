@@ -1,0 +1,256 @@
+# Local infrastructure for open-sirius. Credentials are local-development defaults only
+# and must match .env.example.
+#   core:     `bun run infra:up` (first needed by R0.1; Redpanda R0.2, Postgres R0.3, the rest R0.5)
+#   + obs:    add --profile obs     (SigNoz: UI :3301, OTLP :4317/:4318, MCP :8000; R0.7)
+#   + stream: add --profile stream  (R4.2)
+#   + ai:     add --profile ai      (R5.2)
+#   stop:     `bun run infra:down` (all profiles; volumes are kept)
+# The apps run on the host with `bun run dev`. Ports, topology and commands: docs/development.md.
+# Each service's role: ARCHITECTURE.md#infrastructure-docker-compose.
+name: open-sirius
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    profiles: [core]
+    environment:
+      POSTGRES_USER: sirius
+      POSTGRES_PASSWORD: sirius
+      POSTGRES_DB: sirius
+    ports: ["5432:5432"]
+    volumes: [pg-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sirius"]
+      interval: 5s
+      retries: 10
+
+  valkey:
+    image: valkey/valkey:8
+    profiles: [core]
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  redpanda:
+    image: redpandadata/redpanda:latest
+    profiles: [core]
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://localhost:19092
+      - --schema-registry-addr=internal://0.0.0.0:8081,external://0.0.0.0:18081
+      - --pandaproxy-addr=internal://0.0.0.0:8082,external://0.0.0.0:18082
+      - --advertise-pandaproxy-addr=internal://redpanda:8082,external://localhost:18082
+    ports: ["19092:19092", "18081:18081", "18082:18082", "9644:9644"]
+    volumes: [redpanda-data:/var/lib/redpanda/data]
+
+  redpanda-console:
+    image: redpandadata/console:latest
+    profiles: [core]
+    environment:
+      KAFKA_BROKERS: redpanda:9092
+      KAFKA_SCHEMAREGISTRY_ENABLED: "true"
+      KAFKA_SCHEMAREGISTRY_URLS: http://redpanda:8081
+    ports: ["8080:8080"]
+    depends_on: [redpanda]
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    profiles: [core]
+    environment:
+      CLICKHOUSE_USER: sirius
+      CLICKHOUSE_PASSWORD: sirius
+      CLICKHOUSE_DB: sirius
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    ports: ["8123:8123"]
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+    volumes: [ch-data:/var/lib/clickhouse]
+
+  minio:
+    image: minio/minio:latest
+    profiles: [core]
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: sirius
+      MINIO_ROOT_PASSWORD: sirius-dev-only
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [minio-data:/data]
+
+  # --- obs: self-hosted SigNoz (ADR 0012). Traces, metrics, logs and exceptions over OTLP.
+  # Pinned to SigNoz v0.154.0, signoz-otel-collector v0.144.20 and signoz-mcp-server v1.1.1, from
+  # SigNoz Foundry v0.5.0's Compose example. Upgrade them together; the configs are vendored in
+  # ./signoz (see ./signoz/README.md). SigNoz keeps its own ClickHouse, separate from ours, with no
+  # host ports. Service names are the hostnames the vendored configs use. Needs ~4 GB for Docker.
+  signoz-telemetrykeeper-clickhousekeeper-0:
+    image: clickhouse/clickhouse-keeper:25.12.5
+    profiles: [obs]
+    entrypoint: [/usr/bin/clickhouse-keeper, --config-file=/etc/clickhouse-keeper/keeper.yaml]
+    healthcheck:
+      test: [CMD, clickhouse-keeper-client, -h, localhost, -p, "9181", -q, ls]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+    volumes:
+      - signoz-keeper-data:/var/lib/clickhouse-keeper
+      - ./signoz/telemetrykeeper/clickhousekeeper/keeper-0.yaml:/etc/clickhouse-keeper/keeper.yaml:ro
+
+  # One-shot job: downloads SigNoz's histogramQuantile UDF from GitHub releases (needs network).
+  signoz-telemetrystore-clickhouse-user-scripts:
+    image: clickhouse/clickhouse-server:25.12.5
+    profiles: [obs]
+    command:
+      - bash
+      - -c
+      - |-
+        version="v0.0.1"
+        node_os=$$(uname -s | tr '[:upper:]' '[:lower:]')
+        node_arch=$$(uname -m | sed s/aarch64/arm64/ | sed s/x86_64/amd64/)
+        cd /tmp
+        wget -O histogram-quantile.tar.gz "https://github.com/SigNoz/signoz/releases/download/histogram-quantile%2F$${version}/histogram-quantile_$${node_os}_$${node_arch}.tar.gz"
+        tar -xvzf histogram-quantile.tar.gz
+        mv histogram-quantile /var/lib/clickhouse/user_scripts/histogramQuantile
+    restart: on-failure
+    volumes:
+      - signoz-user-scripts:/var/lib/clickhouse/user_scripts
+
+  signoz-telemetrystore-clickhouse-0-0:
+    image: clickhouse/clickhouse-server:25.12.5
+    profiles: [obs]
+    depends_on:
+      signoz-telemetrykeeper-clickhousekeeper-0: { condition: service_healthy }
+      signoz-telemetrystore-clickhouse-user-scripts: { condition: service_completed_successfully }
+    environment:
+      CLICKHOUSE_SKIP_USER_SETUP: "1"
+      CLICKHOUSE_CONFIG: /etc/clickhouse-server/config-0-0.yaml
+    healthcheck:
+      test: [CMD, wget, --spider, -q, http://localhost:8123/ping]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+    volumes:
+      - signoz-clickhouse-data:/var/lib/clickhouse
+      - signoz-user-scripts:/var/lib/clickhouse/user_scripts:ro
+      - ./signoz/telemetrystore/clickhouse/config-0-0.yaml:/etc/clickhouse-server/config-0-0.yaml:ro
+      - ./signoz/telemetrystore/clickhouse/functions.yaml:/etc/clickhouse-server/functions.yaml:ro
+
+  signoz-telemetrystore-migrator:
+    image: signoz/signoz-otel-collector:v0.144.20
+    profiles: [obs]
+    entrypoint: [/bin/sh]
+    command:
+      - -c
+      - |
+        /signoz-otel-collector migrate ready &&
+        /signoz-otel-collector migrate bootstrap &&
+        /signoz-otel-collector migrate sync up &&
+        /signoz-otel-collector migrate async up
+    depends_on:
+      signoz-telemetrystore-clickhouse-0-0: { condition: service_healthy }
+    environment: &signoz-collector-env
+      SIGNOZ_OTEL_COLLECTOR_CLICKHOUSE_DSN: tcp://signoz-telemetrystore-clickhouse-0-0:9000
+      SIGNOZ_OTEL_COLLECTOR_TIMEOUT: 10m
+      LOW_CARDINAL_EXCEPTION_GROUPING: "false"
+    restart: on-failure
+
+  # UI and query API at http://localhost:3301 (8080 is redpanda-console). Community build (MIT),
+  # which supports only the SQLite metastore.
+  signoz-signoz-0:
+    image: signoz/signoz-community:v0.154.0
+    profiles: [obs]
+    depends_on:
+      signoz-telemetrystore-clickhouse-0-0: { condition: service_healthy }
+    environment:
+      SIGNOZ_SQLSTORE_PROVIDER: sqlite
+      SIGNOZ_TELEMETRYSTORE_PROVIDER: clickhouse
+      SIGNOZ_TELEMETRYSTORE_CLICKHOUSE_DSN: tcp://signoz-telemetrystore-clickhouse-0-0:9000
+      SIGNOZ_STATSREPORTER_ENABLED: "false"   # no usage stats or identities sent to SigNoz
+      SIGNOZ_ANALYTICS_ENABLED: "false"
+    healthcheck:
+      test: [CMD, wget, --spider, -q, http://localhost:8080/api/v1/health]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    ports: ["127.0.0.1:3301:8080"]   # loopback: the first visitor creates the admin account
+    restart: unless-stopped
+    volumes:
+      - signoz-sqlite-data:/var/lib/signoz
+
+  # OTLP ingestion: gRPC 4317, HTTP 4318. The apps export to http://localhost:4318 (R0.7).
+  signoz-ingester:
+    image: signoz/signoz-otel-collector:v0.144.20
+    profiles: [obs]
+    entrypoint: [/bin/sh]
+    command:
+      - -c
+      - |
+        /signoz-otel-collector migrate sync check &&
+        /signoz-otel-collector --config=/etc/otel-collector-config.yaml --manager-config=/etc/opamp-config.yaml --copy-path=/var/tmp/collector-config.yaml
+    depends_on:
+      signoz-telemetrystore-migrator: { condition: service_completed_successfully }
+      signoz-signoz-0: { condition: service_healthy }
+    environment: *signoz-collector-env
+    ports: ["127.0.0.1:4317:4317", "127.0.0.1:4318:4318"]
+    restart: unless-stopped
+    volumes:
+      - ./signoz/ingester/ingester.yaml:/etc/otel-collector-config.yaml:ro
+      - ./signoz/ingester/opamp.yaml:/etc/opamp-config.yaml:ro
+
+  # MCP server for coding agents (docs/observability.md). Loopback only. The client sends the
+  # SIGNOZ-API-KEY header of a read-only (signoz-viewer) service account. Feedback and docs refresh
+  # are off, so nothing leaves the machine.
+  signoz-mcp:
+    image: signoz/signoz-mcp-server:v1.1.1
+    profiles: [obs]
+    depends_on:
+      signoz-signoz-0: { condition: service_healthy }
+    environment:
+      TRANSPORT_MODE: http
+      MCP_SERVER_PORT: "8000"
+      SIGNOZ_URL: http://signoz-signoz-0:8080
+      LOG_LEVEL: warn
+      FEEDBACK_ENABLED: "false"
+      SIGNOZ_DOCS_REFRESH_INTERVAL: "0"
+      SIGNOZ_DOCS_FULL_REFRESH_INTERVAL: "0"
+    ports: ["127.0.0.1:8000:8000"]
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [ai]
+    ports: ["11434:11434"]
+    volumes: [ollama-data:/root/.ollama]
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-latest
+    profiles: [ai]
+    ports: ["4400:4000"]
+    depends_on: [ollama]
+
+  stream-origin:
+    image: caddy:2
+    profiles: [stream]
+    command: caddy file-server --root /srv --listen :80
+    ports: ["8088:80"]
+    volumes: [./stream:/srv:ro]
+
+volumes:
+  pg-data:
+  redpanda-data:
+  ch-data:
+  minio-data:
+  ollama-data:
+  signoz-keeper-data:
+  signoz-user-scripts:
+  signoz-clickhouse-data:
+  signoz-sqlite-data:

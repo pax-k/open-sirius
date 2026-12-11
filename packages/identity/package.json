@@ -1,0 +1,10 @@
+{
+  "name": "@open-sirius/identity",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure listener ID resolution with boolean consent (mock); target: TCF 2.2 / GPP parsing (R2.1)",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

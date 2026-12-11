@@ -1,0 +1,15 @@
+{
+  "name": "@open-sirius/testkit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sample fixtures for tests; target: golden VAST and OpenRTB files and contract tests (R0.1)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@open-sirius/schema": "workspace:*",
+    "@open-sirius/decisioning": "workspace:*",
+    "@open-sirius/openrtb": "workspace:*"
+  }
+}

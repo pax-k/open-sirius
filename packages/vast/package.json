@@ -1,0 +1,10 @@
+{
+  "name": "@open-sirius/vast",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VAST 4.x InLine builder and macro expansion; target: VAST wrapper for RTB wins (R3.2)",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

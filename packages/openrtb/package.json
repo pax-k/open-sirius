@@ -1,0 +1,13 @@
+{
+  "name": "@open-sirius/openrtb",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hand-written OpenRTB 2.6 types and a first-price winner pick; target: full types, auction and deals (R3.1-R3.3)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@open-sirius/schema": "workspace:*"
+  }
+}

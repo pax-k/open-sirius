@@ -1,0 +1,13 @@
+{
+  "name": "@open-sirius/connectors",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Naive in-memory CSV connector and profiler (mock); target: CSV and HTTP API connectors (R5.1)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@open-sirius/schema": "workspace:*"
+  }
+}

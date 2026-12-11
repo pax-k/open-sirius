@@ -1,0 +1,18 @@
+{
+  "name": "@open-sirius/sim",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mock DSPs and fake listeners",
+  "scripts": {
+    "dev": "bun --hot src/index.ts",
+    "start": "bun src/index.ts",
+    "build": "bun build --compile --minify src/index.ts --outfile dist/sim",
+    "listen": "bun src/listener.ts"
+  },
+  "dependencies": {
+    "@open-sirius/config": "workspace:*",
+    "@open-sirius/obs": "workspace:*",
+    "@open-sirius/openrtb": "workspace:*"
+  }
+}

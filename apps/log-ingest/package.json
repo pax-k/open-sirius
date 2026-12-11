@@ -1,0 +1,16 @@
+{
+  "name": "@open-sirius/log-ingest",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CDN / podcast log ingest",
+  "scripts": {
+    "dev": "bun --hot src/index.ts",
+    "start": "bun src/index.ts",
+    "build": "bun build --compile --minify src/index.ts --outfile dist/log-ingest"
+  },
+  "dependencies": {
+    "@open-sirius/config": "workspace:*",
+    "@open-sirius/obs": "workspace:*"
+  }
+}
