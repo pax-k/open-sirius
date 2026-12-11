@@ -60,3 +60,5 @@ auth handler and owns its tables, how users map to tenants (advertiser accounts,
 - 2026-12-11: "Forwarded cookie" assumes the console proxies `/api/<service>`. That is now the
   default in [ARCHITECTURE.md](../../ARCHITECTURE.md#shared-packages-for-http), confirmed in R0.8's
   plan rather than R1.2's.
+- 2026-12-11: SSO/OIDC and service-to-service auth moved from the Later list to
+  [R11.7](../../ROADMAP.md#m11-yield-money-and-enterprise), a post-MVP entry.

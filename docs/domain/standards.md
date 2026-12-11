@@ -12,14 +12,14 @@ Which industry specs open-sirius implements, which parts of them it uses, and wh
 | ads.txt / app-ads.txt, sellers.json | IAB Tech Lab | Supply transparency | A `sellers.json` endpoint (owning app chosen in R3.5's plan); ads.txt files are hosted by publishers, open-sirius only gives guidance | [R3.5](../../ROADMAP.md#m3-programmatic) |
 | TCF 2.2 | IAB Europe | GDPR consent | `packages/identity`, request parsing | [R2.1](../../ROADMAP.md#m2-delivery-control) (passed to DSPs in [R3.1](../../ROADMAP.md#m3-programmatic)) |
 | GPP | IAB Tech Lab | US state privacy consent | `packages/identity`, request parsing | [R2.1](../../ROADMAP.md#m2-delivery-control) (passed to DSPs in [R3.1](../../ROADMAP.md#m3-programmatic)) |
-| MRC Invalid Traffic Detection and Filtration Guidelines | MRC | Definitions of GIVT and SIVT | `stream-workers` | [R1.8](../../ROADMAP.md#m1-direct-sold-loop) (GIVT only; rate-based SIVT [Later](../../ROADMAP.md#later)) |
+| MRC Invalid Traffic Detection and Filtration Guidelines | MRC | Definitions of GIVT and SIVT | `stream-workers` | [R1.8](../../ROADMAP.md#m1-direct-sold-loop) (GIVT only; rate-based SIVT [R9.5](../../ROADMAP.md#m9-data-identity-and-measurement)) |
 | IAB/ABC International Spiders and Bots List | IAB, ABC UK | Known-bot user agents for GIVT filtering | `stream-workers`, `log-ingest` | [R1.8](../../ROADMAP.md#m1-direct-sold-loop), [R4.4](../../ROADMAP.md#m4-audio-delivery) |
 | SSAI forwarded device headers (VAST 4.1+ guidance) | IAB Tech Lab | Passing the listener's IP and user agent through an SSAI server | `ssai-stitcher`, `tracker` | [R4.3](../../ROADMAP.md#m4-audio-delivery) |
 | IAB Podcast Measurement 2.x | IAB Tech Lab | Counting podcast downloads and listeners | `log-ingest` | [R4.4](../../ROADMAP.md#m4-audio-delivery) |
 | EBU R128 | EBU | Loudness normalization of creatives | `media-worker` | [R4.1](../../ROADMAP.md#m4-audio-delivery) |
 | HLS | IETF RFC 8216 | Live audio streams and ad-break markers | `ssai-stitcher` | [R4.2](../../ROADMAP.md#m4-audio-delivery) |
-| SIMID | IAB Tech Lab | Interactive ads | Passed through in VAST; not rendered by us | [Later](../../ROADMAP.md#later) |
-| OMID | IAB Tech Lab | Third-party measurement scripts | Passed through in VAST | [Later](../../ROADMAP.md#later) |
+| SIMID | IAB Tech Lab | Interactive ads | Passed through in VAST, rendered by the SDKs | [R10.4](../../ROADMAP.md#m10-publisher-reach) |
+| OMID | IAB Tech Lab | Third-party measurement scripts | `Verification` in VAST | [R9.6](../../ROADMAP.md#m9-data-identity-and-measurement) |
 
 ## VAST 4.x
 
@@ -27,7 +27,7 @@ Which industry specs open-sirius implements, which parts of them it uses, and wh
 - **What we produce:**
   - `InLine` ads with audio `MediaFile` renditions.
   - `Impression`, `Error` and `TrackingEvents` (start, firstQuartile, midpoint, thirdQuartile, complete). The beacon types we record are `BEACON_TYPES` in `packages/schema`.
-  - Optional companion banners ([Later](../../ROADMAP.md#later)).
+  - Optional companion banners ([R8.2](../../ROADMAP.md#m8-formats-and-creative)).
 - **Wrappers:** for programmatic wins, the DSP may return its own VAST in `adm`. We wrap it so our beacons still fire. Wrapper depth is checked on the returned `adm` only; `rtb-gateway` never fetches wrapped VAST ([R3.2](../../ROADMAP.md#m3-programmatic)).
 - **Macros:** expand the standard macros (`[TIMESTAMP]`, `[CACHEBUSTING]`, `[ERRORCODE]` and so on) in `packages/vast`.
 - **Tracking URLs:** every URL carries the signed tracking token (`event_id`, issue time, line item, price and, for RTB wins, the DSP's `burl`). Its format and maximum age live in `packages/events` ([R0.6](../../ROADMAP.md#r0-foundations)); see [ADR 0006](../adr/0006-event-keying-and-dedupe.md) and [ADR 0009](../adr/0009-billing-from-deduplicated-events.md).
@@ -64,7 +64,7 @@ Which industry specs open-sirius implements, which parts of them it uses, and wh
 
 ## Invalid traffic
 
-- **MRC IVT guidelines** define GIVT (identifiable with lists and simple rules) and SIVT (needs analysis across events). From [R1.8](../../ROADMAP.md#m1-direct-sold-loop), `stream-workers` filters GIVT only. Rate-based SIVT is [Later](../../ROADMAP.md#later).
+- **MRC IVT guidelines** define GIVT (identifiable with lists and simple rules) and SIVT (needs analysis across events). From [R1.8](../../ROADMAP.md#m1-direct-sold-loop), `stream-workers` filters GIVT only. Rate-based SIVT is [R9.5](../../ROADMAP.md#m9-data-identity-and-measurement).
 - **IAB/ABC International Spiders and Bots List** is the known-bot user-agent list. `stream-workers` uses it in R1.8, and `log-ingest` uses it for podcast downloads in R4.4.
 - **Bot and data-center IP lists** are reference data: they come from files, env or MinIO ([Constitution Principle III](../../.specify/memory/constitution.md#iii-one-writer-per-piece-of-state)) and load at startup or in the background, never per event. R1.8's plan picks the sources and the refresh interval.
 

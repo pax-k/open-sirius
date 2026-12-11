@@ -29,9 +29,9 @@ Decisions the roadmap already requires. When work reaches the trigger, stop and 
 | Billing-day key: which instant assigns an event to an account's day, and the partition time zone | [R2.5](../../ROADMAP.md#m2-delivery-control) | R2.5's plan, or an ADR if it changes [0009](0009-billing-from-deduplicated-events.md) | Default in [ARCHITECTURE.md: Data](../../ARCHITECTURE.md#data): UTC partitions by token issue day; the billing day is the issue time in the account's time zone. R2.5 confirms or changes it |
 | Podcast attribution: how a download maps to a line item and an `event_id`, which timestamp sets its partition and billing day, the maximum log delay, and how late log impressions reach billing | [R4.4](../../ROADMAP.md#m4-audio-delivery) | ADR (supersedes parts of 0009) | None; `log-ingest` stays a mock |
 | Where onboarded records land: topic, key, consumer, and the State and Kafka topic rows | [R5.4](../../ROADMAP.md#m5-onboarding-with-ai) | R5.4's plan, or an ADR | Imported delivery counts never feed spend, caps or billing |
-| Podcast ad insertion at download time | [ROADMAP Later](../../ROADMAP.md#later) | ADR | Not designed |
-| Rate-based SIVT (per listener or IP), with shared counters | [ROADMAP Later](../../ROADMAP.md#later) | ADR | GIVT only ([R1.8](../../ROADMAP.md#m1-direct-sold-loop)) |
-| Multi-tenant isolation beyond advertiser accounts and publishers | [ROADMAP Later](../../ROADMAP.md#later) | ADR | Tenant = advertiser account ([glossary](../domain/glossary.md)) |
+| Podcast ad insertion at download time | [R7.1](../../ROADMAP.md#m7-podcast-monetization) | ADR | Not designed |
+| Rate-based SIVT (per listener or IP), with shared counters | [R9.5](../../ROADMAP.md#m9-data-identity-and-measurement) | ADR | GIVT only ([R1.8](../../ROADMAP.md#m1-direct-sold-loop)) |
+| Multi-tenant isolation beyond advertiser accounts and publishers | [R11.7](../../ROADMAP.md#m11-yield-money-and-enterprise) | ADR | Tenant = advertiser account ([glossary](../domain/glossary.md)) |
 
 ## Writing a new one
 

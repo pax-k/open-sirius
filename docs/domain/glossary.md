@@ -26,7 +26,7 @@ Ad-tech and open-sirius terms, alphabetical. Each row is one line; the link goes
 | **CPM** | Cost per 1,000 impressions; stored as `cpmMicros` ([ADR 0010](../adr/0010-money-as-integer-micros.md)) |
 | **Creative** | The ad itself; in audio, the audio file plus its metadata |
 | **CSAI** | Client-side ad insertion: the player fetches and plays the ad |
-| **DAI** | Dynamic ad insertion: ads chosen at request time instead of baked into the content. In podcasts, at download time, which open-sirius does not do ([ROADMAP Later](../../ROADMAP.md#later)) |
+| **DAI** | Dynamic ad insertion: ads chosen at request time instead of baked into the content. In podcasts, at download time, which open-sirius adds post-MVP ([R7.2](../../ROADMAP.md#m7-podcast-monetization)) |
 | **Day-parting** | Restricting delivery to certain hours or days, set on the campaign in its time zone ([R1.1](../../ROADMAP.md#m1-direct-sold-loop)) |
 | **Deal** | An agreement between a publisher and a buyer, identified by a deal ID in OpenRTB (`pmp.deals`) ([R3.3](../../ROADMAP.md#m3-programmatic)) |
 | **Deadline** | The time a request has left. Passed down every call in open-sirius as `x-deadline-ms` ([Latency budgets](../../ARCHITECTURE.md#latency-budgets)) |
@@ -46,7 +46,7 @@ Ad-tech and open-sirius terms, alphabetical. Each row is one line; the link goes
 | **Flight** | The start and end dates of a campaign or line item |
 | **Floor** | Minimum acceptable price in an auction; stored as `floorCpmMicros` ([R3.3](../../ROADMAP.md#m3-programmatic)) |
 | **Frequency cap** | Maximum number of times one listener hears an ad in a time window ([Frequency caps](../../ARCHITECTURE.md#frequency-caps)) |
-| **GIVT / SIVT** | General and sophisticated invalid traffic. `stream-workers` filters GIVT (known bots, data-center IPs) from [R1.8](../../ROADMAP.md#m1-direct-sold-loop); rate-based SIVT is not scheduled ([ROADMAP Later](../../ROADMAP.md#later), [standards](standards.md#invalid-traffic)) |
+| **GIVT / SIVT** | General and sophisticated invalid traffic. `stream-workers` filters GIVT (known bots, data-center IPs) from [R1.8](../../ROADMAP.md#m1-direct-sold-loop); rate-based SIVT comes post-MVP ([R9.5](../../ROADMAP.md#m9-data-identity-and-measurement), [standards](standards.md#invalid-traffic)) |
 | **Golden fixture** | A checked-in VAST or OpenRTB sample that pure packages and their ports are tested against (`packages/testkit`, [R0.1](../../ROADMAP.md#r0-foundations)) |
 | **GPP** | IAB Global Privacy Platform: carries consent signals, mainly for US state laws ([standards](standards.md#privacy)) |
 | **Grace period** | Time after the end of an account's local day before it closes; at least the token maximum age ([ADR 0009](../adr/0009-billing-from-deduplicated-events.md)) |
@@ -88,7 +88,7 @@ Ad-tech and open-sirius terms, alphabetical. Each row is one line; the link goes
 | **State** | Defined in the [constitution's Definitions](../../.specify/memory/constitution.md#definitions); its owners are in [State and counters](../../ARCHITECTURE.md#state-and-counters) |
 | **SupplyChain (`schain`)** | OpenRTB object listing every seller a bid request passed through ([R3.5](../../ROADMAP.md#m3-programmatic)) |
 | **TCF** | IAB Transparency and Consent Framework, for GDPR consent in Europe ([standards](standards.md#privacy)) |
-| **Tenant** | The advertiser account, for billing and reporting; publishers own zones. Isolation beyond that is [Later](../../ROADMAP.md#later) ([Domain model](../../ARCHITECTURE.md#domain-model)) |
+| **Tenant** | The advertiser account, for billing and reporting; publishers own zones. Isolation beyond that is [R11.7](../../ROADMAP.md#m11-yield-money-and-enterprise) ([Domain model](../../ARCHITECTURE.md#domain-model)) |
 | **Throttle** | See pacing throttle |
 | **`tmax`** | Maximum time, in milliseconds, a bid request allows for a response ([standards](standards.md#openrtb-26)) |
 | **Token maximum age** | How old a tracking token may be before `tracker` rejects it; bounds in-flight ads and the grace period ([ADR 0009](../adr/0009-billing-from-deduplicated-events.md), [R0.6](../../ROADMAP.md#r0-foundations)) |

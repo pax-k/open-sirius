@@ -12,9 +12,13 @@ entry keeps its number even when it is specified out of order.
 | [002-kafka-client-under-bun](002-kafka-client-under-bun/spec.md) | R0.2 | Specified, planned, tasked; analyze clean |
 | [003-postgres-foundation](003-postgres-foundation/spec.md) | R0.3 | Specified, planned, tasked; analyze clean |
 | [007-observability-baseline](007-observability-baseline/spec.md) | R0.7 | Specified, planned, tasked; analyze clean |
+| [004-job-table](004-job-table/spec.md) | R0.4 | Partial: spec and plan drafted, run stopped before tasks and analyze |
+| [005-store-clients-and-readiness](005-store-clients-and-readiness/spec.md) | R0.5 | Partial: spec and plan drafted, run stopped before tasks and analyze |
+| [006-event-schemas-tracking-token](006-event-schemas-tracking-token/spec.md) | R0.6 | Partial: spec and plan drafted, run stopped before tasks and analyze |
+| [008-control-plane-sign-in](008-control-plane-sign-in/spec.md) | R0.8 | Partial: spec and plan drafted, run stopped before tasks and analyze |
 
-Not specified yet: R0.4 (004), R0.5 (005), R0.6 (006), R0.8 (008), and every M1–M5 entry
-(009–041, numbered in roadmap order). Nothing is implemented.
+The partial ones need `/speckit-plan` re-run where incomplete, then `/speckit-tasks` and
+`/speckit-analyze`. Not specified yet: every M1–M5 entry (009–041, numbered in roadmap order). Nothing is implemented.
 
 ## Open decisions for the owner
 

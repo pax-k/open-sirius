@@ -98,6 +98,7 @@ Change a fact in its home and link to it from everywhere else. Don't copy tables
 | What gets built, in what order, status | [ROADMAP.md](ROADMAP.md) |
 | Why each decision was made; stack choices | [docs/adr/](docs/adr/README.md) |
 | Features, limits, capacity, open risks | [docs/capabilities.md](docs/capabilities.md) |
+| Comparison with AdsWizz: which roadmap entry covers each capability | [docs/adswizz-gap-map.md](docs/adswizz-gap-map.md) |
 | Commands, scripts, dependency versions | `package.json` |
 | Ports | `packages/config` |
 | Setup and local infrastructure | [docs/development.md](docs/development.md) |

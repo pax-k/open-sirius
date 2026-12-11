@@ -82,7 +82,7 @@ How open-sirius builds each step is in [ARCHITECTURE.md Key flows](../../ARCHITE
 |---|---|---|---|
 | **Client-side insertion** | The app's player requests VAST and plays the ad itself | Player fires beacons | `ad-server`, `tracker` |
 | **SSAI** (server-side ad insertion) for live streams | A server stitches the ad into the stream, so ad blockers can't remove it | The server fires beacons on the listener's behalf | `ssai-stitcher` |
-| **Podcast DAI** (dynamic ad insertion) | Ads are stitched into the episode file when it's downloaded | Counted from download logs; the file may be played offline, days later, or never | `log-ingest` measures only ([R4.4](../../ROADMAP.md#m4-audio-delivery)). Insertion at download time is not designed or scheduled ([ROADMAP Later](../../ROADMAP.md#later)) |
+| **Podcast DAI** (dynamic ad insertion) | Ads are stitched into the episode file when it's downloaded | Counted from download logs; the file may be played offline, days later, or never | `log-ingest` measures only ([R4.4](../../ROADMAP.md#m4-audio-delivery)). Insertion at download time comes post-MVP ([R7.1, R7.2](../../ROADMAP.md#m7-podcast-monetization)) |
 | **Satellite / broadcast radio** | Same audio to everyone | Panels and surveys, not per-listener | Out of scope |
 
 ### Differences from display and video

@@ -13,6 +13,6 @@ The adapter package for control-plane authentication: today a dev-token mock, fr
 
 ## Working on it
 
-- Roadmap entry that changes it: R0.8 in [ROADMAP.md](../../ROADMAP.md#r0-foundations) (needs R0.3 for Drizzle on Postgres). SSO/OIDC and service-to-service auth are Later. Markers: `grep -rn "MOCK(" packages/auth/src`.
+- Roadmap entry that changes it: R0.8 in [ROADMAP.md](../../ROADMAP.md#r0-foundations) (needs R0.3 for Drizzle on Postgres). SSO/OIDC and service-to-service auth are R11.7 (post-MVP). Markers: `grep -rn "MOCK(" packages/auth/src`.
 - Tests: `bun test packages/auth`. There are none yet. Unit-test the middleware with the in-memory adapter; anything that reads real auth tables is a `*.integration.test.ts` ([docs/testing.md](../../docs/testing.md)).
 - Add `better-auth` through the root catalog and declare it in this package.json (isolated linker). Today only `campaign-api` imports this package.

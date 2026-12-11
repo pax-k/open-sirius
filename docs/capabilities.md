@@ -1,7 +1,7 @@
 # Capabilities and limits
 
-What open-sirius does once the [ROADMAP.md](../ROADMAP.md) milestones are done (items under
-[ROADMAP Later](../ROADMAP.md#later) are marked as such), how well it should do it, and what it
+What open-sirius does once the MVP milestones in [ROADMAP.md](../ROADMAP.md) (R0–M5) are done
+(what the [post-MVP milestones](../ROADMAP.md#post-mvp) add is under [Not covered yet](#not-covered-yet)), how well it should do it, and what it
 deliberately doesn't do. None of it works yet: the repo is scaffolded with mocks (see the
 [README](../README.md) status).
 
@@ -96,26 +96,26 @@ What saturates next, in order:
 
 ### Not covered yet
 
-Roughly by importance. All of these sit under [ROADMAP Later](../ROADMAP.md#later) or outside the
-roadmap.
+What the MVP (R0–M5) leaves out, roughly by importance. Each item names the [post-MVP](../ROADMAP.md#post-mvp) entries that cover it. How each gap compares with AdsWizz: [AdsWizz gap map](adswizz-gap-map.md).
 
 1. **Inventory forecasting.** Selling a guaranteed campaign ("1M impressions in this audience next
-   month") needs a prediction of available impressions. This is the biggest gap for direct-sold.
+   month") needs a prediction of available impressions. This is the biggest gap for direct-sold. Post-MVP: M6.
 2. **Machine learning in decisions.** No prediction of listen-through rates, no automated floor
-   optimization, no yield optimization. Ranking is rule-based.
+   optimization, no yield optimization. Ranking is rule-based. Post-MVP: R6.4, R11.1.
 3. **Brand safety and contextual targeting for audio.** That needs speech-to-text and
-   classification of the surrounding content. It would fit the GenAI control plane.
-4. **Creative approval workflow.** No review queue, audit trail or rejection reasons.
-5. **Strong invalid-traffic detection.** GIVT filtering only (R1.8); rate-based SIVT is not
-   scheduled (ROADMAP Later). No third-party verification or MRC accreditation.
+   classification of the surrounding content. It would fit the GenAI control plane. Post-MVP: R9.3, R9.4.
+4. **Creative approval workflow.** No review queue, audit trail or rejection reasons. Post-MVP: R8.1.
+5. **Strong invalid-traffic detection.** GIVT filtering only (R1.8); no rate-based SIVT, third-party
+   verification or MRC accreditation. Post-MVP: R9.5, R9.6.
 6. **Identity and privacy.** No identity graph, clean rooms or UID2, and no handling of
-   data-subject deletion requests. Consent signals are read but not managed.
-7. **Multi-region.** One region; no geo-routing or cross-region Valkey.
-8. **Money.** A ledger, but no invoicing, payments or currency conversion.
-9. **Buy side.** open-sirius is an ad server and exchange, not a DSP.
-10. **Player SDK.** No SDK for client-side insertion; it relies on standard VAST players.
-11. **Podcast ad insertion at download time.** No design yet (ROADMAP Later); podcasts are only
-    measured from CDN logs (R4.4).
+   data-subject deletion requests. Consent signals are read but not managed. Post-MVP: R9.1, R9.8, R9.10.
+7. **Multi-region.** One region; no geo-routing or cross-region Valkey. Post-MVP: R10.6.
+8. **Money.** A ledger, but no invoicing, payments or currency conversion. Post-MVP: R11.4 (payment collection not
+   scheduled).
+9. **Buy side.** open-sirius is an ad server and exchange, not a DSP. Not planned.
+10. **Player SDK.** No SDK for client-side insertion; it relies on standard VAST players. Post-MVP: R10.1, R10.2.
+11. **Podcast ad insertion at download time.** The MVP only measures podcasts from CDN logs
+    (R4.4). Post-MVP: R7.1, R7.2.
 
 ### Out of scope
 
@@ -134,7 +134,7 @@ retired).
 | OpenTelemetry on Bun: auto-instrumentation produces no spans for `fetch`, `Bun.serve`, `Bun.sql` or `Bun.redis` (checked on Bun 1.4.1, December 2026) | After each Bun upgrade, check whether `@opentelemetry/instrumentation-undici` traces `fetch` (Bun PR #49415, merged after 1.4.5) | [R0.7](../ROADMAP.md#r0-foundations), then every Bun upgrade | Manual spans through `packages/obs` helpers ([ARCHITECTURE.md: Observability](../ARCHITECTURE.md#observability)) |
 | SigNoz on a fresh install accepts no OTLP until the first admin signs up (its collector runs a no-op pipeline until OpAMP pushes the real config) | Checked 2026-12-11 with SigNoz v0.154.0. CI that needs SigNoz must create the first user through the API before exporting | [R0.7](../ROADMAP.md#r0-foundations) | Export to a plain OpenTelemetry collector in CI |
 | Kafka client under Bun: KafkaJS is effectively unmaintained | Produce and consume with `acks=all` against Redpanda using `@confluentinc/kafka-javascript` (librdkafka) | [R0.2](../ROADMAP.md#r0-foundations) | Redpanda's HTTP proxy (Pandaproxy), recorded in an ADR if it wins |
-| `Bun.redis` support for Valkey Cluster (dev uses a single node) | Test against a 3-node cluster before production | [ROADMAP Later](../ROADMAP.md#later) (R0.5 defers it) | A Cluster-aware client for Bun |
+| `Bun.redis` support for Valkey Cluster (dev uses a single node) | Test against a 3-node cluster before production | [R10.6](../ROADMAP.md#m10-publisher-reach) (R0.5 defers it) | A Cluster-aware client for Bun |
 | Hono 5 is a new major version: middleware, docs and examples may still target Hono 4, and `hc` types may change | Pinned through the workspace catalog. On each Hono upgrade, run every app's tests and re-check `@hono/zod-validator` and any new middleware | Every Hono upgrade | Stay on the last working 5.x release, or pin Hono 4 |
 | TanStack Router without Vite: file-based routing relies on a Vite plugin | Code-based routes work with Bun HTML imports today. Before adopting file-based routes, check that `@tanstack/router-cli` can generate the route tree | [ROADMAP Later](../ROADMAP.md#later) (file-based routes) | Keep code-based routes |
 | Bun dev-server HMR with TanStack Router | Crashes on load today (Bun 1.4.1, router 1.17x: `reading 'replaceRouteChunk'`, from a circular import in `@tanstack/router-core`), so the console runs with `hmr: false` in `apps/console/src/index.ts`. Re-test with HMR on after each Bun or router upgrade | [ROADMAP Later](../ROADMAP.md#later) (re-enable HMR) | HMR stays off; dev bundles without HMR and production bundles work |

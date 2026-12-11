@@ -61,6 +61,12 @@ const titles: Record<string, string> = {
   R3: "M3 Programmatic",
   R4: "M4 Audio delivery",
   R5: "M5 Onboarding with AI",
+  R6: "M6 Forecasting and guaranteed sales",
+  R7: "M7 Podcast monetization",
+  R8: "M8 Formats and creative",
+  R9: "M9 Data, identity and measurement",
+  R10: "M10 Publisher reach",
+  R11: "M11 Yield, money and enterprise",
 };
 
 const lines = ["```mermaid", "flowchart LR"];

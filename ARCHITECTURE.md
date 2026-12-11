@@ -186,7 +186,7 @@ Scaffolded with mocks: see the [README](README.md) status line, and [ROADMAP.md]
 | `rtb-gateway` | Send OpenRTB to DSPs in parallel within the remaining deadline, run the auction, enforce `pmp.deals` | Snapshot (deals, floors) | `auctions` (sampled) |
 | `tracker` | Validate the signature, produce to Kafka, reply 204 after the ack | — | `beacons.raw` |
 | `log-ingest` | Turn CDN and podcast download logs into beacons using IAB Podcast Measurement 2.x rules | MinIO / CDN logs | `beacons.raw` |
-| `stream-workers` | Dedupe, filter invalid traffic (GIVT; rate-based SIVT is Later, see [ROADMAP](ROADMAP.md#later)), update spend and cap counters, fire `burl` | `beacons.raw` | `beacons.clean`, Valkey, `dlq.*` |
+| `stream-workers` | Dedupe, filter invalid traffic (GIVT; rate-based SIVT is [R9.5](ROADMAP.md#m9-data-identity-and-measurement)), update spend and cap counters, fire `burl` | `beacons.raw` | `beacons.clean`, Valkey, `dlq.*` |
 | `ssai-stitcher` | Detect ad breaks in HLS, fetch decisions, stitch audio, fire beacons for the listener | `ad-server` | `tracker` |
 | `campaign-api` | CRUD for the control plane (see [Domain model](#domain-model)); writes an outbox row in the same transaction; stores uploaded creative audio and enqueues transcode jobs | Postgres | Postgres, outbox, job table (transcode), MinIO (creative sources) |
 | `snapshot-builder` | Poll the outbox, collect changes for 5–10 s, build the index, publish a pointer | Postgres | MinIO, Valkey |
@@ -251,7 +251,7 @@ erDiagram
   }
 ```
 
-- **Tenant.** The `tenant` in the ClickHouse sort key ([Data](#data)) is the advertiser account, the unit of billing and reporting. Publishers own zones. Multi-tenant isolation beyond that is [Later](ROADMAP.md#later).
+- **Tenant.** The `tenant` in the ClickHouse sort key ([Data](#data)) is the advertiser account, the unit of billing and reporting. Publishers own zones. Multi-tenant isolation beyond that is [R11.7](ROADMAP.md#m11-yield-money-and-enterprise).
 - **Time.** Time zone and day-parts live on the campaign, and its line items inherit them; pacing uses them. The advertiser's own time zone sets its billing day.
 - **House line items** are unbudgeted. They serve when nothing paid wins and when leases fail closed (see [Decision priority](#decision-priority)).
 - **Snapshot.** Zones, active line items with their campaign's time zone and day-parts, creatives, renditions, deals and floors go into the decision index ([flow 1](#1-control-plane--hot-path)). `ad-server` and `rtb-gateway` load it.
