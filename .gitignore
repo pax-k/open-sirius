@@ -36,3 +36,4 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 # Claude Code: per-user settings stay local (skills under .claude/skills are shared)
 .claude/settings.local.json
 
+.specify/feature.json
