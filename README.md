@@ -1,5 +1,7 @@
 # open-sirius
 
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 **The open-source audio ad stack.** An ad server, live-stream ad insertion, an OpenRTB exchange,
 an event pipeline that counts every listen, a billing ledger and AI-assisted data onboarding, in
 one monorepo you can read, run and own.
@@ -223,6 +225,13 @@ as code on the side. New to ad tech? Read the [Ad tech 101](docs/domain/ad-tech-
 | [CLAUDE.md](CLAUDE.md) | Agent guide: Spec Kit workflow, rules that are easy to break, where each fact lives, Bun conventions |
 | `apps/*/README.md` (for example [ad-server](apps/ad-server/README.md)) | Each app's role, endpoints today, how to run it, what is mocked |
 | [infra/compose/stream/README.md](infra/compose/stream/README.md) | The sample HLS station for SSAI |
+
+## License
+
+open-sirius is licensed under the [Apache License, Version 2.0](LICENSE). You may use, modify and
+distribute it, including in commercial and closed-source products, as long as you keep the
+license and [NOTICE](NOTICE) and state your changes. The license also grants a patent license
+from every contributor. Contributions are accepted under the same license.
 
 ---
 
